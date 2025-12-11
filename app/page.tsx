@@ -169,24 +169,6 @@ const sampleDownloads = [
   },
 ];
 
-const DownloadIcon = () => (
-  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#f75b7b] via-[#f20a51] to-[#d50745] text-white shadow-sm">
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="h-5 w-5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 3v12" />
-      <path d="m7 12 5 5 5-5" />
-      <path d="M5 20h14" />
-    </svg>
-  </div>
-);
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -231,24 +213,13 @@ export default function Home() {
               menuOpen ? "flex" : "hidden sm:flex"
             }`}
           >
-            <nav className="flex flex-col gap-3 text-sm font-semibold text-slate-800 sm:flex-row sm:items-center sm:gap-6">
+            <nav className="flex flex-col font-mono gap-3 text-sm font-semibold text-slate-800 sm:flex-row sm:items-center sm:gap-6">
               {copy.nav.map((item) => (
                 <a key={item} className="transition hover:text-[#f20a51]" href="#">
                   {item}
                 </a>
               ))}
             </nav>
-            <select
-              className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 pr-8 text-sm text-slate-800 shadow-sm sm:w-auto sm:py-1"
-              value={language}
-              onChange={(e) => setLanguage(e.target.value)}
-            >
-              {languages.map((lang) => (
-                <option key={lang.code} value={lang.code}>
-                  {lang.label}
-                </option>
-              ))}
-            </select>
           </div>
         </header>
 

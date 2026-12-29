@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { copy, languages, type ErrorKey, type FeatureIcon, type Lang } from "./copy";
 import { formatDuration, inspectLink, MediaError, saveMedia, type Media } from "./media";
 import { pathFor } from "./seo";
+import logo from "@/public/assets/logo.png";
 
 // Placeholders: clickable, but they do not lead anywhere yet.
 const menuItems = ["YouTube Downloader", "YouTube to MP4 Converter", "Facebook Video Downloader"];
@@ -151,7 +153,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <header className="relative mx-auto max-w-[890px] px-3 min-[920px]:px-0">
         <div className="flex h-[66px] items-center justify-between">
           <a href="#" className="flex h-[50px] items-center">
-            <Mark />
+            <Image src={logo} alt="" className="ml-2.5 h-[50px] w-[50px]" />
             <span className="pl-2.5 text-[20px] font-bold leading-[50px]">Y2mate.in</span>
           </a>
           <button
